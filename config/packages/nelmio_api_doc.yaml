@@ -1,0 +1,145 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Notification API
+            description: API for managing and sending notifications
+            version: 1.0.0
+        tags:
+            - name: Notifications
+              description: API for managing notifications
+        paths:
+            /api/notifications:
+                post:
+                    tags:
+                        - Notifications
+                    summary: Create a new notification
+                    requestBody:
+                        required: true
+                        content:
+                            application/json:
+                                schema:
+                                    $ref: '#/components/schemas/CreateNotificationRequest'
+                    responses:
+                        '201':
+                            description: Notification created
+                            content:
+                                application/json:
+                                    schema:
+                                        $ref: '#/components/schemas/Notification'
+                        '400':
+                            description: Validation error
+                            content:
+                                application/json:
+                                    schema:
+                                        $ref: '#/components/schemas/Error'
+                get:
+                    tags:
+                        - Notifications
+                    summary: Get all notifications
+                    responses:
+                        '200':
+                            description: List of notifications
+                            content:
+                                application/json:
+                                    schema:
+                                        type: array
+                                        items:
+                                            $ref: '#/components/schemas/Notification'
+            /api/notifications/{id}/send:
+                post:
+                    tags:
+                        - Notifications
+                    summary: Send notification
+                    parameters:
+                        - name: id
+                          in: path
+                          required: true
+                          description: Notification ID
+                          schema:
+                              type: integer
+                    responses:
+                        '200':
+                            description: Notification sent
+                            content:
+                                application/json:
+                                    schema:
+                                        $ref: '#/components/schemas/Notification'
+                        '400':
+                            description: Validation error
+                            content:
+                                application/json:
+                                    schema:
+                                        $ref: '#/components/schemas/Error'
+                        '404':
+                            description: Notification not found
+                            content:
+                                application/json:
+                                    schema:
+                                        $ref: '#/components/schemas/Error'
+        components:
+            schemas:
+                Notification:
+                    type: object
+                    properties:
+                        id:
+                            type: integer
+                            description: Unique notification identifier
+                            example: 1
+                        recipient:
+                            type: string
+                            format: email
+                            description: Recipient email
+                            example: user@example.com
+                        subject:
+                            type: string
+                            description: Email subject
+                            example: Test notification
+                        body:
+                            type: string
+                            description: Email content
+                            example: Notification content
+                        status:
+                            type: string
+                            enum: [pending, sent]
+                            description: Notification status
+                            example: pending
+                        createdAt:
+                            type: string
+                            format: date-time
+                            description: Creation date
+                        sentAt:
+                            type: string
+                            format: date-time
+                            nullable: true
+                            description: Sending date
+                CreateNotificationRequest:
+                    type: object
+                    required:
+                        - recipient
+                        - subject
+                        - body
+                    properties:
+                        recipient:
+                            type: string
+                            format: email
+                            description: Recipient email
+                            example: user@example.com
+                        subject:
+                            type: string
+                            description: Email subject
+                            example: Test notification
+                        body:
+                            type: string
+                            description: Email content
+                            example: Notification content
+                Error:
+                    type: object
+                    properties:
+                        error:
+                            type: string
+                            description: Error description
+                            example: Invalid JSON
+    areas:
+        path_patterns:
+            - ^/api(?!/doc$)
+

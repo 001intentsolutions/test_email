@@ -1,0 +1,42 @@
+version: '3.8'
+services:
+    php-apache-dev:
+        image: 'webdevops/php-apache-dev:8.4-alpine'
+        links:
+            - 'mysql-dev:mysql-dev'
+        volumes:
+            - './:/app'
+        depends_on:
+            - mysql-dev
+        environment:
+            - PHP_DISPLAY_ERRORS=1
+            - extension
+            - WEB_DOCUMENT_ROOT=/app/public
+            - XDEBUG_MODE=debug
+            - XDEBUG_DISCOVER_CLIENT_HOST=1
+            - XDEBUG_START_WITH_REQUEST=trigger
+            - XDEBUG_IDE_KEY=PHPSTORM
+        ports:
+            - "80:80"
+
+    mysql-dev:
+        image: 'mysql:8.3.0'
+        environment:
+            MYSQL_ROOT_PASSWORD: 'toor'
+            MYSQL_DATABASE: 'notification_api'
+        volumes:
+            - './.docker/mysql:/var/lib/mysql'
+        ports:
+            - '3306:3306'
+
+    mysql-dev-test:
+        image: 'mysql:8.3.0'
+        environment:
+            MYSQL_ROOT_PASSWORD: 'toor'
+            MYSQL_DATABASE: 'notification_api_test'
+
+    mailhog:
+        image: 'mailhog/mailhog:latest'
+        ports:
+            - '1025:1025'  # SMTP порт
+            - '8025:8025'  # Web интерфейс
