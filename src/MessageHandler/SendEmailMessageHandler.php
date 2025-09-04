@@ -37,12 +37,12 @@ class SendEmailMessageHandler
                 $this->notificationRepository->save($notification, true);
             }
 
-            $this->logger->info('Email успешно отправлен', [
+            $this->logger->info('Email sent successfully', [
                 'notificationId' => $message->getNotificationId(),
                 'recipient' => $message->getRecipient()
             ]);
         } catch (\Exception $e) {
-            $this->logger->error('Ошибка при отправке email', [
+            $this->logger->error('Error sending email', [
                 'notificationId' => $message->getNotificationId(),
                 'recipient' => $message->getRecipient(),
                 'error' => $e->getMessage()

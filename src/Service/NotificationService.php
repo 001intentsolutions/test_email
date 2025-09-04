@@ -44,11 +44,11 @@ readonly class NotificationService
         $notification = $this->getNotificationById($id);
 
         if (!$notification) {
-            throw new \InvalidArgumentException('Уведомление с ID ' . $id . ' не найдено');
+            throw new \InvalidArgumentException('Notification with ID ' . $id . ' not found');
         }
 
         if ($notification->isSent()) {
-            throw new \InvalidArgumentException('Уведомление уже отправлено', Response::HTTP_BAD_REQUEST);
+            throw new \InvalidArgumentException('Notification already sent', Response::HTTP_BAD_REQUEST);
         }
 
         $message = new SendEmailMessage(

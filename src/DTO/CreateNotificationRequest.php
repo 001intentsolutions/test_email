@@ -6,15 +6,15 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class CreateNotificationRequest
 {
-    #[Assert\NotBlank(message: 'Email получателя обязателен')]
-    #[Assert\Email(message: 'Неверный формат email')]
+    #[Assert\NotBlank(message: 'Recipient email is required')]
+    #[Assert\Email(message: 'Invalid email format')]
     public string $recipient;
 
-    #[Assert\NotBlank(message: 'Тема письма обязательна')]
-    #[Assert\Length(max: 255, maxMessage: 'Тема письма не может быть длиннее {{ limit }} символов')]
+    #[Assert\NotBlank(message: 'Email subject is required')]
+    #[Assert\Length(max: 255, maxMessage: 'Email subject cannot be longer than {{ limit }} characters')]
     public string $subject;
 
-    #[Assert\NotBlank(message: 'Содержание письма обязательно')]
+    #[Assert\NotBlank(message: 'Email body is required')]
     public string $body;
 
     public function getRecipient(): string
